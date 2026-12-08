@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero occurrences are even. Label the used colours with Fin k when all k are used. If some labels are unused, relabel the nonempty fibres first and weaken the resulting cut bound to k+1. Fin n → Fin 0 has no instance for n>0.",
+      "clause": "open-necklace-even-fibres",
+      "conclusion": "The existential walk follows for each such input. The colour map supplies the complete ordered necklace data.",
+      "definitions": "Fin n enumerates the linearly ordered positions. FairNecklace.fibre filters all positions by equality of colours.",
+      "dependencies": "Mathlib even naturals and finite sets suffice for the parity expression.",
+      "hypotheses": "Even of the fibre cardinality expresses an even number of beads of the specified colour.",
+      "nonvacuity": "A two-bead necklace with one colour satisfies the parity hypothesis and has a one-flip walk.",
+      "quantifiers": "For every length n, colour count k and colour map Fin n → Fin k, impose parity for every colour before seeking a walk.",
+      "scope_and_credit": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, §1.1 and Conjecture 4.13. The paper uses an open necklace and assumes even multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent colour contributes zero to each share. The empty necklace has two empty shares.",
+      "clause": "ordered-fair-bisections",
+      "conclusion": "The equality of fibre cardinalities is exactly Definition 1.1 for two shares. The marked first share distinguishes the bisection and its swap.",
+      "definitions": "The stored Finset is the first share and its complement in Fin n is the second. Subtracting the first share’s colour-filtered set from the entire fibre gives the second share’s fibre.",
+      "dependencies": "The finite-set difference is within the same fibre, and the second share is determined by the ambient complement.",
+      "hypotheses": "Vertices in FairNecklace.Bisection carry the equality of colour counts and the cut constraint.",
+      "nonvacuity": "For two beads of one colour, either singleton is fair and the complementary singleton is distinct.",
+      "quantifiers": "Fairness is checked for every colour at each graph vertex.",
+      "scope_and_credit": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, Definition 1.1, p. 2, and the ordered endpoints (A,B) and (B,A) in Proposition 4.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton lists have zero transitions. The last entry adds zero, so there is no last-to-first cut.",
+      "clause": "cut-bounded-vertices",
+      "conclusion": "Cuts count the transitions of the ordered assignment with inclusive budget r, which the target fixes to k+1.",
+      "definitions": "List.ofFn reads membership in the first share in increasing Fin n order. The recursion adds one exactly when the current and next Boolean entries differ. The vertex subtype imposes cuts A ≤ r.",
+      "dependencies": "List.ofFn and List.head? are used to identify exactly the consecutive pairs.",
+      "hypotheses": "The list encodes a linear necklace. Both colours and shares are arbitrary subject to parity and fairness.",
+      "nonvacuity": "For one colour on two beads split between the shares, the sole gap contributes one cut.",
+      "quantifiers": "The cut bound holds at each vertex, including both endpoints and every intermediate bisection.",
+      "scope_and_credit": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, Definition 1.1, p. 2, and §4.7, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty necklace has no edge. At a positive-length walk, each applied exchange genuinely changes the assignment.",
+      "clause": "same-colour-exchanges",
+      "conclusion": "The edge swaps the two beads, and the reverse edge uses the same beads in reverse order.",
+      "definitions": "The source state contains i and excludes j, and the destination updates the first share to insert j after erasing i. Equality of colour values requires a same-colour exchange.",
+      "dependencies": "All steps use FairNecklace.flip. Its correspondence with SimpleGraph.Adj is verified by the fixed upstream adjacency lemma and the Lean proof adapter.",
+      "hypotheses": "The endpoints are fair bisections in the same cut-bounded subtype. Opposite memberships imply i and j are distinct.",
+      "nonvacuity": "With two beads of one colour, exchanging the two positions moves between the two cut-bounded fair bisections.",
+      "quantifiers": "For each step there exist two allowed bead positions. A position can occur in more than one step.",
+      "scope_and_credit": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, §4.7, pp. 15–16. Question 4.11 uses the exactly-once flipping sequence of §4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the complement is the same vertex, and the reflexive walk is valid. At n>0 an assignment differs from its complement, so a witness needs an actual exchange.",
+      "clause": "complementary-walk",
+      "conclusion": "Some starting vertex reaches its complementary bisection by a finite walk at budget k+1.",
+      "definitions": "The ambient Finset complement swaps the ordered shares. Relation.ReflTransGen is finite reachability by zero or more exchanges, with vertices in the k+1 subtype.",
+      "dependencies": "The frozen target builds with its Mathlib imports. The separate solution proves equivalence with the fixed upstream SimpleGraph.Walk statement and applies the theorem at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "hypotheses": "Only an open finite necklace and even colour counts are assumed.",
+      "nonvacuity": "The two-bead example supplies a genuine edge. The ten-bead example a^6 b^2 a^2 in §4.7 uses six steps at three cuts, while an exactly-once sequence needs four cuts.",
+      "quantifiers": "For each admissible necklace, existentially select the starting fair bisection and its endpoint. There are no valuation parameters.",
+      "scope_and_credit": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, §4.7, Conjecture 4.13, p. 16. Proposition 4.12 gives the conditional EF1 implication. TrureTuring PR #41834 contains the subsequent full Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3381b0ed90fdd063c8b36e4c4d0af0429d1870283304a66c7f9b0fee77e4a33e",
+  "repository": "lean4human/L4H-20261208-170932-0CD3-AlonEtAlConjecture413FairNecklaceFlipWalk",
+  "reviewer_operation": "site-review-sdcvA8nhnhyEVBilrRqjoeAOI-SQWT9hDEB9Gxvh9uM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen bilingual publication and exact target with the dated arXiv v1 PDF and HTML. Definition 1.1, §1.1 and §4.7 cover the open linear order, even colour counts, fairness, adjacent gaps, the cut-bounded graph, its exchange edges, both ordered endpoints, and the finite walk. The five anchors cover these clauses. Section 6.4 returns to the same conjecture. Proposition 4.12 proves a conditional EF1 implication and the paper records experiments for the conjecture. The subsequent full Lean proof was rebuilt from the fixed upstream modules and checked against the frozen target.",
+  "source_digest": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42",
+  "target_id": "proposition"
+}

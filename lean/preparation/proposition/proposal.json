@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each position has one of $k$ colours, and the number of beads of each colour is even, with zero allowed.",
+      "id": "open-necklace-even-fibres",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (colour : Fin n → Fin k),\n    (∀ c, Even (FairNecklace.fibre colour c).card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fair bisection is an ordered partition $(A,B)$ in which both shares have the same number of beads of each colour.",
+      "id": "ordered-fair-bisections",
+      "lean_fragment": "def FairNecklace.fair {n k : ℕ} (colour : Fin n → Fin k) (A : Finset (Fin n)) : Prop :=\n  ∀ c, (A.filter fun i => colour i = c).card =\n    (FairNecklace.fibre colour c \\ (A.filter fun i => colour i = c)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its cuts are the gaps between consecutive positions assigned to different shares. For a nonnegative integer $r$, the vertices of $G_r(N)$ are the fair bisections with at most $r$ cuts.",
+      "id": "cut-bounded-vertices",
+      "lean_fragment": "def FairNecklace.cutCount : List Bool → ℕ\n  | [] => 0\n  | side :: rest => FairNecklace.cutCount rest +\n    (match rest.head? with\n     | none => 0\n     | some next => if side = next then 0 else 1)\n\ndef FairNecklace.cuts {n : ℕ} (A : Finset (Fin n)) : ℕ :=\n  FairNecklace.cutCount (List.ofFn fun i => decide (i ∈ A))\n\n/-- A vertex of the flip graph with cut budget `r`. -/\nabbrev FairNecklace.Bisection {n k : ℕ} (colour : Fin n → Fin k) (r : ℕ) :=\n  {A : Finset (Fin n) // FairNecklace.fair colour A ∧ FairNecklace.cuts A ≤ r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge exchanges two beads of the same colour that lie in opposite shares.",
+      "id": "same-colour-exchanges",
+      "lean_fragment": "def FairNecklace.flip {n k r : ℕ} {colour : Fin n → Fin k}\n    (A B : FairNecklace.Bisection colour r) : Prop :=\n  ∃ i j, colour i = colour j ∧ i ∈ A.val ∧ j ∉ A.val ∧\n    B.val = insert j (A.val.erase i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the flip graph $G_{k+1}(N)$ contains a walk from some fair bisection $(A,B)$ to its complement $(B,A)$. A bead may change shares more than once along the walk.",
+      "id": "complementary-walk",
+      "lean_fragment": "    ∃ A B : FairNecklace.Bisection colour (k + 1),\n      B.val = A.valᶜ ∧ Relation.ReflTransGen FairNecklace.flip A B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d7ab02c2722db08ae9b8074ebab66c7421d02b4",
+  "reading": {
+    "en": {
+      "contribution": "The formal target encodes arbitrary finite linear necklaces, equal per-colour shares, adjacent-position cuts and reachability by same-colour exchanges to the complementary bisection.",
+      "credit": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, §4.7, Conjecture 4.13, p. 16. The paper’s authors prove the conditional EF1 implication and report experiments. The definitive Lean theorem is by the TrureTuring contributors in upstream PR #41834.",
+      "motivation": "A walk through cut-bounded fair bisections supplies a single object from which Proposition 4.12 obtains an EF1 bisection for every nonnegative common valuation.",
+      "statement": "Prove or disprove that for every open necklace $N$ on $k$ colours with even multiplicities, the flip graph $G_{k+1}(N)$ contains a walk from some fair bisection $(A,B)$ to its complement $(B,A)$. A bead may change shares more than once along the walk.",
+      "title": "Alon–Grabarz–Grytczuk–Więcławska Conjecture 4.13 on fair necklace flip walks"
+    },
+    "zh": {
+      "contribution": "形式化目标覆盖任意有限开链项链，刻画逐颜色等分、相邻珠位间的刀数，以及同色珠交换下从某个公平二分到其互补二分的有限游走。",
+      "credit": "Noga Alon、Zuzanna Grabarz、Jarosław Grytczuk 和 Marta Więcławska 在 arXiv:2612.09956v1 第 16 页 §4.7 提出猜想 4.13，并证明命题 4.12 的条件性推论。TrureTuring 贡献者在上游 PR #41834 给出完整 Lean 证明。",
+      "motivation": "在刀数受限的公平二分之间找出一条游走后，命题 4.12 可对每一种非负共同估值给出一个至多移除一颗珠子意义下无嫉妒的公平二分。",
+      "statement": "对任何各颜色珠数均为偶数、以 $k$ 种颜色为颜色集的开链项链 $N$，翻转图 $G_{k+1}(N)$ 是否总有一条从某个公平二分 $(A,B)$ 到其互补二分 $(B,A)$ 的游走？同一颗珠子在游走中可以多次换边。",
+      "title": "Alon–Grabarz–Grytczuk–Więcławska 关于公平项链翻转游走的猜想 4.13"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-170932-0CD3-AlonEtAlConjecture413FairNecklaceFlipWalk",
+  "review_scope": {
+    "boundary_cases": "Zero fibres contribute no constraint. Relabelling to the used colours followed by weakening the cut bound covers unused labels. The empty necklace gives the unique empty vertex and a zero-step walk. A nonempty necklace has distinct complementary assignments.",
+    "correspondence": {
+      "conclusion": "There exist k+1-cut-bounded fair vertices A and B with B the complement of A and a finite walk of same-colour exchanges from A to B.",
+      "correspondence": "Definition 1.1 and §4.7 identify the vertex subtype and exchange relation with the paper’s graph. The fixed upstream complement and graph adjacency lemmas, and the checked equivalence in Solution.lean, identify the reachability endpoint and every edge.",
+      "definitions": "The colour map labels Fin n in order. A subset and its ambient complement are the two shares. Fairness compares their fibre cardinalities and cuts count consecutive share changes.",
+      "hypotheses": "Quantify over all n, k and colour assignments, and require every fibre to have even size.",
+      "reviewer": "site-review-sdcvA8nhnhyEVBilrRqjoeAOI-SQWT9hDEB9Gxvh9uM",
+      "scope": "Conjecture 4.13 concerns a walk that may exchange a bead multiple times. Question 4.11 requires exactly-once flipping. The paper’s EF1 conclusions are consequences about valuations.",
+      "source_statement": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, §4.7, Conjecture 4.13, printed and PDF p. 16. Every even-colour open necklace has a walk in G_(k+1) from some fair bisection to its complement."
+    },
+    "dependencies": "The target uses Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. A separate checked solution uses the exact TrureTuring declaration NecklaceFlipWalk.exists_fair_flip_walk at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+    "domains": "Finite linearly ordered bead positions Fin n, finite colours Fin k, and pairs of shares determined by a subset of Fin n.",
+    "nonvacuity": "Two beads of one colour have nonzero even multiplicity and a genuine exchange between the singleton shares. The paper exhibits a complementary walk for the larger a^6 b^2 a^2 example.",
+    "preparer": "site-publication-7d7ab02c2722db08ae9b8074ebab66c7421d02b4",
+    "reviewer": "site-review-sdcvA8nhnhyEVBilrRqjoeAOI-SQWT9hDEB9Gxvh9uM",
+    "source_sha256": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42",
+    "target_digest": "72382610dbbd8522f87ebddbbfd09238f357cf4d95a1edefe48153ac50888fe2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Zuzanna Grabarz",
+      "Jarosław Grytczuk",
+      "Marta Więcławska"
+    ],
+    "locator": "arXiv:2612.09956v1, §4.7, Conjecture 4.13, printed and PDF p. 16. Definition 1.1 (p. 2) and §4.7 (p. 15) define fairness, cuts and flips.",
+    "path": "README.md",
+    "prior_credit": "Alon, Grabarz, Grytczuk and Więcławska posed the conjecture in arXiv v1 and proved the conditional EF1 consequence in Proposition 4.12. The TrureTuring contributors proved the full flip-walk statement in Lean as NecklaceFlipWalk.exists_fair_flip_walk, merged in upstream PR #41834 on 8 December 2026.",
+    "revision": "7d7ab02c2722db08ae9b8074ebab66c7421d02b4",
+    "sha256": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42"
+  },
+  "source_digest": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42",
+  "sources": {
+    "README.md": {
+      "sha256": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Nat.Even\nimport Mathlib.Data.Finset.BooleanAlgebra\nimport Mathlib.Data.Fintype.Fin\nimport Mathlib.Data.List.OfFn\nimport Mathlib.Logic.Relation\n\n/-- The positions of a single colour in the open necklace. -/\ndef FairNecklace.fibre {n k : ℕ} (colour : Fin n → Fin k) (c : Fin k) : Finset (Fin n) :=\n  Finset.univ.filter fun i => colour i = c\n\n/-- A contains the beads of the first share. The second share is its complement. -/\ndef FairNecklace.fair {n k : ℕ} (colour : Fin n → Fin k) (A : Finset (Fin n)) : Prop :=\n  ∀ c, (A.filter fun i => colour i = c).card =\n    (FairNecklace.fibre colour c \\ (A.filter fun i => colour i = c)).card\n\n/-- Count the changes between consecutive entries of a linear assignment word. -/\ndef FairNecklace.cutCount : List Bool → ℕ\n  | [] => 0\n  | side :: rest => FairNecklace.cutCount rest +\n    (match rest.head? with\n     | none => 0\n     | some next => if side = next then 0 else 1)\n\ndef FairNecklace.cuts {n : ℕ} (A : Finset (Fin n)) : ℕ :=\n  FairNecklace.cutCount (List.ofFn fun i => decide (i ∈ A))\n\n/-- A vertex of the flip graph with cut budget `r`. -/\nabbrev FairNecklace.Bisection {n k : ℕ} (colour : Fin n → Fin k) (r : ℕ) :=\n  {A : Finset (Fin n) // FairNecklace.fair colour A ∧ FairNecklace.cuts A ≤ r}\n\n/-- Exchange two same-colour beads from opposite shares. -/\ndef FairNecklace.flip {n k r : ℕ} {colour : Fin n → Fin k}\n    (A B : FairNecklace.Bisection colour r) : Prop :=\n  ∃ i j, colour i = colour j ∧ i ∈ A.val ∧ j ∉ A.val ∧\n    B.val = insert j (A.val.erase i)\n\n/-- Alon–Grabarz–Grytczuk–Więcławska, arXiv:2612.09956v1, Conjecture 4.13. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (colour : Fin n → Fin k),\n    (∀ c, Even (FairNecklace.fibre colour c).card) →\n    ∃ A B : FairNecklace.Bisection colour (k + 1),\n      B.val = A.valᶜ ∧ Relation.ReflTransGen FairNecklace.flip A B\n",
+    "state": "preparing",
+    "target_digest": "72382610dbbd8522f87ebddbbfd09238f357cf4d95a1edefe48153ac50888fe2"
+  },
+  "target_id": "proposition"
+}

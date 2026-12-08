@@ -24,6 +24,30 @@
           "value": "猜想要求仅凭项链及其颜色选出一条游走。由命题 4.12，对每一种非负估值，这条游走都能给出一个至多用 $k+1$ 刀、在至多移除一颗珠子的意义下无嫉妒的公平二分。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero fibres contribute no constraint. Relabelling to the used colours followed by weakening the cut bound covers unused labels. The empty necklace gives the unique empty vertex and a zero-step walk. A nonempty necklace has distinct complementary assignments.",
+        "correspondence": {
+          "conclusion": "There exist k+1-cut-bounded fair vertices A and B with B the complement of A and a finite walk of same-colour exchanges from A to B.",
+          "correspondence": "Definition 1.1 and §4.7 identify the vertex subtype and exchange relation with the paper’s graph. The fixed upstream complement and graph adjacency lemmas, and the checked equivalence in Solution.lean, identify the reachability endpoint and every edge.",
+          "definitions": "The colour map labels Fin n in order. A subset and its ambient complement are the two shares. Fairness compares their fibre cardinalities and cuts count consecutive share changes.",
+          "hypotheses": "Quantify over all n, k and colour assignments, and require every fibre to have even size.",
+          "reviewer": "site-review-sdcvA8nhnhyEVBilrRqjoeAOI-SQWT9hDEB9Gxvh9uM",
+          "scope": "Conjecture 4.13 concerns a walk that may exchange a bead multiple times. Question 4.11 requires exactly-once flipping. The paper’s EF1 conclusions are consequences about valuations.",
+          "source_statement": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, 6 December 2026, §4.7, Conjecture 4.13, printed and PDF p. 16. Every even-colour open necklace has a walk in G_(k+1) from some fair bisection to its complement."
+        },
+        "dependencies": "The target uses Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. A separate checked solution uses the exact TrureTuring declaration NecklaceFlipWalk.exists_fair_flip_walk at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+        "domains": "Finite linearly ordered bead positions Fin n, finite colours Fin k, and pairs of shares determined by a subset of Fin n.",
+        "evidence": {
+          "audit_sha256": "6160258c0c767b8a428d29b447ef4cf4ea9c02404819e98fd9225bb228c7e836",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3381b0ed90fdd063c8b36e4c4d0af0429d1870283304a66c7f9b0fee77e4a33e"
+        },
+        "nonvacuity": "Two beads of one colour have nonzero even multiplicity and a genuine exchange between the singleton shares. The paper exhibits a complementary walk for the larger a^6 b^2 a^2 example.",
+        "preparer": "site-publication-7d7ab02c2722db08ae9b8074ebab66c7421d02b4",
+        "reviewer": "site-review-sdcvA8nhnhyEVBilrRqjoeAOI-SQWT9hDEB9Gxvh9uM",
+        "source_sha256": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42",
+        "target_digest": "72382610dbbd8522f87ebddbbfd09238f357cf4d95a1edefe48153ac50888fe2"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "7d7ab02c2722db08ae9b8074ebab66c7421d02b4",
         "sha256": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "72382610dbbd8522f87ebddbbfd09238f357cf4d95a1edefe48153ac50888fe2"
     }
   }
