@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-170932-0CD3-AlonEtAlConjecture413FairNecklaceFlipWalk",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every open necklace $N$ on $k$ colours with even multiplicities, the flip graph $G_{k+1}(N)$ contains a walk from some fair bisection $(A,B)$ to its complement $(B,A)$. A bead may change shares more than once along the walk.",
+          "title": "Alon–Grabarz–Grytczuk–Więcławska Conjecture 4.13 on fair necklace flip walks",
+          "value": "The conjecture asks for a single walk determined by the necklace and its colours. Proposition 4.12 uses such a walk to obtain, for each nonnegative valuation, a fair bisection with at most $k+1$ cuts that is envy-free up to one bead."
+        },
+        "zh": {
+          "statement": "对任何各颜色珠数均为偶数、以 $k$ 种颜色为颜色集的开链项链 $N$，翻转图 $G_{k+1}(N)$ 是否总有一条从某个公平二分 $(A,B)$ 到其互补二分 $(B,A)$ 的游走？同一颗珠子在游走中可以多次换边。",
+          "title": "Alon–Grabarz–Grytczuk–Więcławska 关于公平项链翻转游走的猜想 4.13",
+          "value": "猜想要求仅凭项链及其颜色选出一条游走。由命题 4.12，对每一种非负估值，这条游走都能给出一个至多用 $k+1$ 刀、在至多移除一颗珠子的意义下无嫉妒的公平二分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "arXiv:2612.09956v1, §4.7, Conjecture 4.13, printed and PDF p. 16. Definition 1.1 (p. 2) and §4.7 (p. 15) define fairness, cuts and flips.",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk and Więcławska posed the conjecture in arXiv v1 and proved the conditional EF1 consequence in Proposition 4.12. The TrureTuring contributors proved the full flip-walk statement in Lean as NecklaceFlipWalk.exists_fair_flip_walk, merged in upstream PR #41834 on 8 December 2026.",
+        "revision": "7d7ab02c2722db08ae9b8074ebab66c7421d02b4",
+        "sha256": "4d0ce2a7848982498a5fef482b1d605e4b2eb8938bce199264598a4932a6fa42"
+      },
+      "state": "preparing",
+      "target_digest": "72382610dbbd8522f87ebddbbfd09238f357cf4d95a1edefe48153ac50888fe2"
+    }
+  }
 }
